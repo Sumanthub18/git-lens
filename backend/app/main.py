@@ -4,6 +4,14 @@ GitGuard FastAPI Application
 AI-Powered GitHub Project Similarity Checker for Buildathon Organizers.
 """
 
+import sys
+from pathlib import Path
+
+# Ensure backend directory is in sys.path regardless of working directory
+_backend_dir = str(Path(__file__).resolve().parent.parent)
+if _backend_dir not in sys.path:
+    sys.path.insert(0, _backend_dir)
+
 import uuid
 from datetime import datetime
 from typing import Dict, Any, List, Optional
