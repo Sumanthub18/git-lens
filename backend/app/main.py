@@ -66,6 +66,18 @@ for s in DEMO_SCENARIOS:
     REPORTS_CACHE[s.report.scan_id] = s.report
 
 
+@app.get("/", tags=["System"])
+async def root():
+    """Root entrypoint for service readiness."""
+    return {
+        "service": "GitGuard API",
+        "status": "online",
+        "version": "1.0.0",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.get("/health", tags=["System"])
 async def health_check():
     """Service health and engine configuration status."""
